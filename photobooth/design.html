@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Photobooth — Le Bal des Secrets</title>
+<!--
+  Gabarit des visuels photobooth « Le Bal des Secrets ».
+  Paramètres d'URL :
+    ?layout=single   10x15 cm portrait, 1 photo   (1200 x 1800 px, 300 dpi)
+    ?layout=strip    bande 5x15 cm, 3 photos      (600 x 1800 px, 300 dpi)
+    ?layout=title    bloc titre seul, fond transparent (1200 x 600 px)
+    &preview=1       remplit les zones photo d'un exemple (sinon : trous transparents)
+  Les PNG sont générés par render.js.
+-->
+<style>
+@font-face { font-family: "Cinzel"; src: url(fonts/Cinzel.ttf); font-weight: 400 900; }
+@font-face { font-family: "Great Vibes"; src: url(fonts/GreatVibes.ttf); }
+@font-face { font-family: "Cormorant"; src: url(fonts/Cormorant.ttf); font-weight: 300 700; }
+
+:root {
+  --gold-1: #f6dc8a;
+  --gold-2: #d8ac30;
+  --gold-3: #8f6a1f;
+  --night: #07070a;
+  --plum: #1a0f1f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: transparent; }
+
+.card {
+  position: relative;
+  overflow: hidden;
+  color: var(--gold-1);
+}
+
+/* Fond velours nuit + reflets */
+.card.bg {
+  background:
+    radial-gradient(ellipse at 50% 105%, rgba(216,172,48,.22), transparent 55%),
+    radial-gradient(ellipse at 10% 0%, rgba(120,40,90,.35), transparent 50%),
+    radial-gradient(ellipse at 95% 30%, rgba(80,30,90,.3), transparent 45%),
+    linear-gradient(180deg, var(--plum), var(--night));
+}
+
+/* Les zones photo sont « percées » via un masque CSS */
+.card.bg.holes {
+  -webkit-mask: var(--holes);
+          mask: var(--holes);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+.photo {
+  position: absolute;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08), rgba(0,0,0,.25)),
+    #3a3340;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel", serif;
+  letter-spacing: .3em;
+  color: rgba(255,255,255,.35);
+}
+
+.photo-frame {
+  position: absolute;
+  border: 3px solid var(--gold-2);
+  outline: 1px solid rgba(246,220,138,.5);
+  outline-offset: 7px;
+  pointer-events: none;
+}
+
+.deco { position: absolute; inset: 0; pointer-events: none; }
+
+.title-block {
+  position: absolute;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+.t-le {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: .45em;
+  text-indent: .45em;
+}
+
+.t-secrets {
+  font-family: "Great Vibes", cursive;
+  line-height: .9;
+  filter: drop-shadow(0 0 10px rgba(216,172,48,.35));
+}
+
+.t-sub {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-indent: .28em;
+}
+
+.t-quote {
+  font-family: "Cormorant", serif;
+  font-style: italic;
+  font-weight: 500;
+  color: rgba(246,220,138,.85);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.divider::before, .divider::after {
+  content: "";
+  height: 2px;
+  width: var(--w, 140px);
+  background: linear-gradient(90deg, transparent, var(--gold-2));
+}
+.divider::after { transform: scaleX(-1); }
+.divider i {
+  width: 12px; height: 12px;
+  transform: rotate(45deg);
+  background: var(--gold-2);
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- Masque vénitien, réutilisé partout -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e39a"/>
+      <stop offset=".5" stop-color="#d8ac30"/>
+      <stop offset="1" stop-color="#8f6a1f"/>
+    </linearGradient>
+    <linearGradient id="g-gold-h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f6a1f"/>
+      <stop offset=".5" stop-color="#f8e39a"/>
+      <stop offset="1" stop-color="#8f6a1f"/>
+    </linearGradient>
+
+    <symbol id="mask" viewBox="-10 -45 420 235">
+      <!-- plumes -->
+      <g fill="none" stroke="url(#g-gold)" stroke-width="3" stroke-linecap="round">
+        <path d="M70 70 C 40 20, 30 -10, 60 -30" />
+        <path d="M80 62 C 70 15, 80 -15, 110 -28" />
+        <path d="M62 80 C 20 50, 0 20, 10 -10" />
+      </g>
+      <g fill="url(#g-gold)" opacity=".9">
+        <path d="M60 -30 C 90 -10, 80 30, 70 70 C 50 40, 40 0, 60 -30 Z" opacity=".55"/>
+        <path d="M110 -28 C 120 10, 100 45, 80 62 C 72 30, 82 -5, 110 -28 Z" opacity=".45"/>
+        <path d="M10 -10 C 45 10, 60 50, 62 80 C 30 60, 5 30, 10 -10 Z" opacity=".4"/>
+      </g>
+      <!-- loup -->
+      <path fill="url(#g-gold)" fill-rule="evenodd" d="
+        M200 92
+        C 230 70, 300 50, 352 52
+        C 372 52, 392 40, 398 24
+        C 404 70, 388 128, 340 160
+        C 300 186, 250 180, 222 156
+        C 212 148, 206 138, 200 136
+        C 194 138, 188 148, 178 156
+        C 150 180, 100 186, 60 160
+        C 12 128, -4 70, 2 24
+        C 8 40, 28 52, 48 52
+        C 100 50, 170 70, 200 92 Z
+        M262 108 C 280 92, 320 92, 334 108 C 322 128, 282 132, 262 108 Z
+        M138 108 C 120 92, 80 92, 66 108 C 78 128, 118 132, 138 108 Z" />
+      <!-- filigranes -->
+      <g fill="none" stroke="#fff6d6" stroke-opacity=".55" stroke-width="2">
+        <path d="M200 104 C 210 120, 230 128, 250 124" />
+        <path d="M200 104 C 190 120, 170 128, 150 124" />
+        <path d="M300 140 C 320 140, 345 128, 360 104" />
+        <path d="M100 140 C 80 140, 55 128, 40 104" />
+        <circle cx="200" cy="120" r="5" fill="#fff6d6" fill-opacity=".7" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- coin art déco -->
+    <symbol id="corner" viewBox="0 0 120 120">
+      <g fill="none" stroke="url(#g-gold)" stroke-width="2.5">
+        <path d="M2 118 V 2 H 118" />
+        <path d="M14 118 V 14 H 118" stroke-width="1.2" />
+        <path d="M14 60 A 46 46 0 0 1 60 14" />
+        <path d="M14 40 A 26 26 0 0 1 40 14" />
+        <path d="M14 14 L 52 52" stroke-width="1.2"/>
+      </g>
+      <rect x="22" y="22" width="10" height="10" transform="rotate(45 27 27)" fill="url(#g-gold)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="root"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const layout = params.get("layout") || "single";
+const preview = params.get("preview") === "1";
+const root = document.getElementById("root");
+
+function corners(w, h, size, inset) {
+  const c = (x, y, sx, sy) =>
+    `<svg style="position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;transform:scale(${sx},${sy})"><use href="#corner"/></svg>`;
+  return c(inset, inset, 1, 1) + c(w - inset - size, inset, -1, 1) +
+         c(inset, h - inset - size, 1, -1) + c(w - inset - size, h - inset - size, -1, -1);
+}
+
+function sparkles(w, h, n, seed, avoid = []) {
+  let s = seed, out = "";
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) {
+    const x = r() * w, y = r() * h, k = 2 + r() * 5, o = .25 + r() * .6;
+    if (avoid.some(p => x > p.x - 20 && x < p.x + p.w + 20 && y > p.y - 20 && y < p.y + p.h + 20)) continue;
+    out += `<path d="M${x} ${y - k * 2} L${x + k * .5} ${y} L${x} ${y + k * 2} L${x - k * .5} ${y} Z M${x - k * 2} ${y} L${x} ${y + k * .5} L${x + k * 2} ${y} L${x} ${y - k * .5} Z" fill="#f6dc8a" opacity="${o}"/>`;
+  }
+  return `<svg class="deco" viewBox="0 0 ${w} ${h}">${out}</svg>`;
+}
+
+function build({ w, h, photos, title }) {
+  // masque CSS : fond plein moins les zones photo
+  const holes = photos.map(p =>
+    `linear-gradient(#000 0 0) ${p.x}px ${p.y}px / ${p.w}px ${p.h}px no-repeat`);
+  const card = document.createElement("div");
+  card.className = "card bg" + (preview ? "" : " holes");
+  card.style.width = w + "px";
+  card.style.height = h + "px";
+  if (!preview) card.style.setProperty("--holes",
+    ["linear-gradient(#000 0 0)", ...holes].join(","));
+
+  let html = sparkles(w, h, Math.round(w * h / 9000), 7, photos.concat(title.avoid || []));
+  if (preview) html = photos.map(p =>
+    `<div class="photo" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;font-size:${p.w / 16}px">VOTRE PHOTO</div>`).join("") + html;
+  html += corners(w, h, title.corner, title.inset);
+  html += `<div style="position:absolute;inset:${title.inset + 6}px;border:1.5px solid rgba(216,172,48,.55)"></div>`;
+  html += title.html;
+  card.innerHTML = html;
+
+  // cadres dorés posés par-dessus (hors du masque pour rester visibles)
+  const wrap = document.createElement("div");
+  wrap.style.cssText = `position:relative;width:${w}px;height:${h}px`;
+  wrap.appendChild(card);
+  photos.forEach(p => {
+    const f = document.createElement("div");
+    f.className = "photo-frame";
+    f.style.cssText = `left:${p.x - 3}px;top:${p.y - 3}px;width:${p.w + 6}px;height:${p.h + 6}px`;
+    wrap.appendChild(f);
+  });
+  root.appendChild(wrap);
+}
+
+const TITLE = (s, top) => `
+  <div class="title-block" style="top:${top}px">
+    <svg style="width:${260 * s}px;height:${150 * s}px"><use href="#mask"/></svg>
+    <div class="t-le gold-text" style="font-size:${34 * s}px;margin-top:${6 * s}px">LE BAL</div>
+    <div class="t-secrets gold-text" style="font-size:${150 * s}px;margin-top:${18 * s}px">des Secrets</div>
+    <div class="divider" style="--w:${150 * s}px;margin-top:${14 * s}px"><i></i></div>
+    <div class="t-sub gold-text" style="font-size:${25 * s}px;margin-top:${16 * s}px">NOUVEL AN 2027</div>
+    <div class="t-sub" style="font-size:${17 * s}px;margin-top:${10 * s}px;color:rgba(246,220,138,.75)">LA DESCARGA • ROUEN • 31.12.2026</div>
+  </div>`;
+
+if (layout === "single") {
+  build({
+    w: 1200, h: 1800,
+    photos: [{ x: 110, y: 110, w: 980, h: 1120 }],
+    title: { corner: 150, inset: 30, html: TITLE(.88, 1265), avoid: [{ x: 360, y: 1260, w: 480, h: 440 }] }
+  });
+} else if (layout === "strip") {
+  const pw = 480, ph = 320, x = 60;
+  build({
+    w: 600, h: 1800,
+    photos: [0, 1, 2].map(i => ({ x, y: 70 + i * (ph + 34), w: pw, h: ph })),
+    title: { corner: 90, inset: 18, html: TITLE(.68, 1215), avoid: [{ x: 130, y: 1210, w: 340, h: 340 }] }
+  });
+} else if (layout === "title") {
+  document.body.style.background = "transparent";
+  root.innerHTML = `<div class="card" style="width:1200px;height:600px">${TITLE(1.05, 10)}</div>`;
+}
+</script>
+</body>
+</html>
