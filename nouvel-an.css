@@ -1,0 +1,426 @@
+/* =========================================================
+   LA DESCARGA — PAGE NOUVEL AN
+   Utilise les variables de style.css (--gold, --cream…)
+========================================================= */
+
+.ny-label {
+    color: var(--gold);
+    font-size: .74rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.ny-section-title {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.ny-section-title h2 {
+    margin-top: 10px;
+}
+
+
+/* ---------- HERO ---------- */
+
+.ny-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 6vw;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(216,172,48,.22), transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(148,112,38,.18), transparent 55%),
+        var(--black);
+}
+
+/* Paillettes dorées en fond */
+.ny-confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .55;
+    background-image:
+        radial-gradient(circle, var(--gold-light) 1.5px, transparent 2px),
+        radial-gradient(circle, var(--gold) 1px, transparent 1.5px),
+        radial-gradient(circle, #fff 1px, transparent 1.5px);
+    background-size: 140px 140px, 90px 90px, 210px 210px;
+    background-position: 0 0, 40px 60px, 100px 30px;
+    animation: ny-sparkle 18s linear infinite;
+}
+
+@keyframes ny-sparkle {
+    from { background-position: 0 0, 40px 60px, 100px 30px; }
+    to   { background-position: 0 140px, 40px 150px, 100px 240px; }
+}
+
+.ny-hero-inner {
+    position: relative;
+    max-width: 760px;
+}
+
+.ny-kicker {
+    color: var(--gold);
+    font-size: .8rem;
+    font-weight: 900;
+    letter-spacing: .22em;
+}
+
+.ny-title {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ny-title span {
+    color: #fff;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    text-shadow:
+        0 0 7px rgba(255,255,255,.35),
+        0 0 18px rgba(230,174,57,.35),
+        0 0 34px rgba(216,172,48,.20);
+}
+
+.ny-title strong {
+    font-size: clamp(4.5rem, 15vw, 10rem);
+    line-height: .9;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 22px rgba(216,172,48,.35));
+}
+
+.ny-date {
+    margin-top: 22px;
+    color: var(--cream);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.ny-countdown {
+    margin: 38px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 520px;
+}
+
+.ny-countdown[hidden] {
+    display: none;
+}
+
+.ny-countdown div {
+    padding: 18px 6px 14px;
+    border: 1px solid rgba(216,172,48,.35);
+    border-radius: 18px;
+    background: rgba(255,255,255,.03);
+    box-shadow: var(--gold-glow);
+}
+
+.ny-countdown span {
+    display: block;
+    color: #fff;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.ny-countdown small {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.ny-countdown-done {
+    margin-top: 38px;
+    color: var(--gold-light);
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.ny-cta {
+    margin-top: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #000;
+    font-weight: 900;
+    letter-spacing: .06em;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.ny-cta strong {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.ny-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(216,172,48,.35);
+}
+
+
+/* ---------- INTRO ---------- */
+
+.ny-intro {
+    padding: 90px 6vw 40px;
+}
+
+.ny-intro-card {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px clamp(24px, 5vw, 60px);
+    border-radius: var(--radius);
+    background: var(--cream);
+    color: #111;
+    text-align: center;
+}
+
+.ny-intro-card h2 {
+    margin: 12px 0 16px;
+    color: #111;
+}
+
+.ny-intro-card p {
+    color: #4a4339;
+    font-size: 1.05rem;
+}
+
+.ny-intro-card .ny-label {
+    color: var(--gold-dark);
+}
+
+
+/* ---------- PROGRAMME ---------- */
+
+.ny-program {
+    padding: 80px 6vw;
+}
+
+.ny-timeline {
+    list-style: none;
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.ny-timeline::before {
+    content: "";
+    position: absolute;
+    left: 88px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(var(--gold), rgba(216,172,48,.1));
+}
+
+.ny-timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 40px;
+    padding: 18px 0;
+}
+
+.ny-timeline li::before {
+    content: "";
+    position: absolute;
+    left: 82px;
+    top: 26px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--black);
+    border: 2px solid var(--gold);
+}
+
+.ny-timeline time {
+    padding-top: 2px;
+    color: var(--gold);
+    font-weight: 900;
+    text-align: right;
+}
+
+.ny-timeline h3 {
+    color: #fff;
+    font-size: 1.15rem;
+}
+
+.ny-timeline p {
+    margin-top: 4px;
+}
+
+.ny-midnight div {
+    padding: 16px 20px;
+    margin: -16px 0;
+    border-radius: 18px;
+    background: rgba(216,172,48,.1);
+    border: 1px solid rgba(216,172,48,.4);
+}
+
+.ny-midnight::before {
+    background: var(--gold) !important;
+    box-shadow: 0 0 14px var(--gold);
+}
+
+
+/* ---------- BILLETTERIE ---------- */
+
+.ny-tickets {
+    padding: 80px 6vw 110px;
+    scroll-margin-top: 90px;
+}
+
+.ny-tickets-grid {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.ny-ticket {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 28px;
+    border-radius: var(--radius);
+    background: var(--black-card);
+    border: 1px solid rgba(216,172,48,.18);
+    text-align: center;
+}
+
+.ny-ticket h3 {
+    color: #fff;
+}
+
+.ny-price {
+    margin: 14px 0 18px;
+    color: var(--gold-light);
+    font-size: 2.4rem;
+    font-weight: 900;
+}
+
+.ny-ticket ul {
+    list-style: none;
+    margin-bottom: 26px;
+    flex: 1;
+}
+
+.ny-ticket li {
+    padding: 8px 0;
+    color: var(--gray);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.ny-ticket-button {
+    display: block;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-weight: 900;
+    transition: background .2s ease, color .2s ease;
+}
+
+.ny-ticket-button:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.ny-ticket-featured {
+    background: linear-gradient(180deg, #1d1708, var(--black-card));
+    border-color: var(--gold);
+    box-shadow: var(--gold-glow);
+    transform: translateY(-10px);
+}
+
+.ny-ticket-featured .ny-ticket-button {
+    background: var(--gold);
+    color: #000;
+}
+
+.ny-ticket-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #000;
+    font-size: .72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    white-space: nowrap;
+}
+
+.ny-note {
+    margin-top: 34px;
+    text-align: center;
+    font-style: italic;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 820px) {
+
+    .ny-tickets-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 30px;
+    }
+
+    .ny-ticket-featured {
+        transform: none;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .ny-countdown {
+        gap: 8px;
+    }
+
+    .ny-countdown div {
+        padding: 14px 2px 10px;
+        border-radius: 14px;
+    }
+
+    .ny-timeline::before {
+        left: 64px;
+    }
+
+    .ny-timeline li {
+        grid-template-columns: 52px 1fr;
+        gap: 28px;
+    }
+
+    .ny-timeline li::before {
+        left: 58px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ny-confetti {
+        animation: none;
+    }
+}
